@@ -7,16 +7,7 @@ const frontImage = "/images/rosary_card_front.jpg";
 const interiorImage = "/images/rosary_card_interior.png";
 
 const prices = Object.fromEntries(
-  Array.from({ length: 20 }, (_, i) => {
-    const quantity = i + 1;
-
-    let price;
-    if (quantity === 1) price = 5;
-    else if (quantity === 2) price = 7;
-    else price = 10 + (quantity - 3) * 3;
-
-    return [quantity, price];
-  })
+  Array.from({ length: 6 }, (_, i) => [i + 1, (i + 1) * 5])
 );
 ---
 
@@ -45,7 +36,7 @@ const prices = Object.fromEntries(
     <h1>{title}</h1>
 
     <p class="description">
-      A special card featuring Margaret's artwork. 1 card for $5, 2 for $7, 3 for $10.
+      A special card featuring Margaret's artwork. $5 per card.
     </p>
 
     <div class="quantity">
